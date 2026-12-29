@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airforce API: live dashboard</title>
+<meta name="description" content="Pick two countries. Two random forests estimate how a hypothetical air conflict between them would end.">
+<meta name="theme-color" content="#060d16">
+<meta property="og:title" content="Airforce API">
+<meta property="og:description" content="Pick two countries. Two random forests estimate how a hypothetical air conflict between them would end.">
+<meta property="og:image" content="https://retrod18.github.io/airforce/hero.jpg">
+<link rel="canonical" href="https://retrod18.github.io/airforce/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg color='%2338bdf2'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='currentColor' stroke-width='2.5'/%3E%3Cpath d='M16 16L25 8' stroke='currentColor' stroke-width='2.5'/%3E%3Ccircle cx='11' cy='12' r='2.4' fill='currentColor'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="home" href="#top" aria-label="Airforce API, back to top"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 16L25 8" stroke="currentColor" stroke-width="2.5"/><circle cx="11" cy="12" r="2.4" fill="currentColor"/></svg><span>Airforce API</span></a><a href="#dash">Dashboard</a><a href="#how">How it works</a><a href="https://github.com/Retrod18/airforce">Code ↗</a></header>
+<section class="hero" id="top"><canvas id="scene" aria-hidden="true"></canvas>
+<div class="hero-copy"><h1>Airforce API</h1><p>Pick two countries. Two random forests estimate how a hypothetical air conflict between them would end.</p><div class="acts"><a class="btn btn-solid" href="#dash">Open the dashboard</a></div></div></section>
+<noscript><p>The dashboard needs JavaScript. The code is at <a href="https://github.com/Retrod18/airforce">https://github.com/Retrod18/airforce</a>.</p></noscript>
+<main class="dash" id="dash"><div class="dash-head"><h2>Run a matchup</h2><p>Change a side, or move the sliders to see what more aircraft or budget would do.</p></div>
+<div class="grid">
+<section class="panel c4"><h3>The two sides</h3>
+<div class="field"><label for="att">Attacker</label><select id="att"></select></div><div id="attc"></div>
+<div class="field" style="margin-top:28px"><label for="def">Defender</label><select id="def"></select></div><div id="defc"></div>
+<div class="acts" style="margin-top:20px"><button class="btn btn-ghost" id="swap">Swap sides</button><button class="btn btn-ghost" id="reset">Reset</button></div></section>
+<section class="panel c4" aria-live="polite"><h3 id="verdict"></h3><p class="big num" id="win"></p><p class="hint">Attacker's win score, from 0 to 100</p>
+<h3 style="margin-top:28px">Chance of each outcome</h3><ul id="out"></ul><dl class="facts" id="facts"></dl></section>
+<section class="panel c4"><h3>Attacker's win score against everyone</h3><p>Click a row to load that matchup.</p><div class="scroll" style="max-height:530px"><table id="all"></table></div></section>
+<section class="panel c4"><h3>Side by side</h3><div class="key"><span style="--k:var(--a)" id="ka"></span><span style="--k:var(--b)" id="kb"></span></div><div class="scroll"><table id="cmp"></table></div></section>
+<section class="panel c8"><h3>Air systems</h3><p>A third model labels each system modern or traditional from its specifications.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px"><div class="field"><label for="sq">Search</label><input type="search" id="sq" placeholder="Rafale"></div><div class="field"><label for="sc">Country</label><select id="sc"></select></div><div class="field"><label for="st">Type</label><select id="st"></select></div></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Air systems"><table id="sys"></table></div></section>
+</div></main>
+<section class="notes" id="how"><h2>How it works</h2><div><h3>What runs here</h3><p>The project's trained random forests, exported tree by tree and evaluated in your browser: 300 trees for the outcome and 200 for the win score.</p></div><div><h3>How far to trust it</h3><p>The project records 71% test accuracy for the outcome model. It learned from 700 hypothetical scenarios, so this shows machine learning at work and says nothing about real conflicts.</p></div><div><h3>Rules of thumb</h3><p>Losses and duration are simple formulas based on the win score, not model predictions.</p></div></section>
+<section class="run"><div><h2>Run it yourself</h2><p>Then open /docs for every endpoint: countries, air systems, comparison, classification and conflict prediction.</p><a class="btn btn-ghost" href="https://github.com/Retrod18/airforce">See the code ↗</a></div><pre tabindex="0" aria-label="Commands to run the project"><code>git clone https://github.com/Retrod18/airforce
+cd airforce
+pip install -r requirements.txt
+uvicorn src.main:app --reload</code></pre></section>
+<footer><strong>Airforce API</strong><span>Built by <a href="https://retrod18.github.io/portfolio/">Dhruv Sharma</a></span><a href="https://github.com/Retrod18/airforce">Code on GitHub</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
